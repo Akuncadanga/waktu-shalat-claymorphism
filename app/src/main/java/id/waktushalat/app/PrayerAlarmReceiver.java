@@ -47,6 +47,7 @@ public class PrayerAlarmReceiver extends BroadcastReceiver {
             for (int day=0; day<=2; day++) {
                 for (int i=0;i<keys.length;i++) {
                     JSONObject cfg = all.optJSONObject(keys[i]);
+                    int id = day*5+i;
                     if (cfg == null || !cfg.optBoolean("enabled", true)) {
                         am.cancel(makePending(c, i, day, labels[i], null));
                         continue;
@@ -61,23 +62,41 @@ public class PrayerAlarmReceiver extends BroadcastReceiver {
                     at.set(Calendar.MINUTE, minute);
                     at.set(Calendar.SECOND, 0);
                     at.set(Calendar.MILLISECOND, 0);
+                    if (keys[i].equals("Fajr")) {
+                        JSONObject tc = all.optJSONObject("Tahrim");
+                        int tid = 15+day;
+                        if (tc != null && tc.optBoolean("enabled", true)) {
+                            Calendar tAt = (Calendar)at.clone();
+                            tAt.add(Calendar.MINUTE, -10);
+                            if (tAt.getTimeInMillis() > System.currentTimeMillis()+15000) {
+                                scheduleOne(c, am, tid, tAt, "Tahrim sebelum Subuh", tc);
+                            }
+                        } else {
+                            Intent cancel = new Intent(c, PrayerAlarmReceiver.class);
+                            am.cancel(PendingIntent.getBroadcast(c, tid, cancel, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+                        }
+                    }
                     if (at.getTimeInMillis() <= System.currentTimeMillis()+15000) continue;
-                    int id = day*5+i;
-                    Intent intent = new Intent(c, PrayerAlarmReceiver.class);
-                    intent.putExtra("label", labels[i]);
-                    intent.putExtra("sound", cfg.optBoolean("sound", true));
-                    intent.putExtra("vibrate", cfg.optBoolean("vibrate", true));
-                    intent.putExtra("audioUri", cfg.optString("audioUri", ""));
-                    intent.putExtra("id", id);
-                    PendingIntent pi = PendingIntent.getBroadcast(c, id, intent,
-                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-                    if (Build.VERSION.SDK_INT >= 23) {
-                        if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at.getTimeInMillis(), pi);
-                        else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at.getTimeInMillis(), pi);
-                    } else am.setExact(AlarmManager.RTC_WAKEUP, at.getTimeInMillis(), pi);
+                    scheduleOne(c, am, id, at, labels[i], cfg);
                 }
             }
         } catch (Exception ignored) {}
+    }
+
+    private static void scheduleOne(Context c, AlarmManager am, int id, Calendar at, String label, JSONObject cfg) {
+        Intent intent = new Intent(c, PrayerAlarmReceiver.class);
+        intent.putExtra("label", label);
+        intent.putExtra("sound", cfg.optBoolean("sound", true));
+        intent.putExtra("vibrate", cfg.optBoolean("vibrate", true));
+        intent.putExtra("audioUri", cfg.optString("audioUri", ""));
+        intent.putExtra("volume", (float)cfg.optDouble("volume", 100) / 100f);
+        intent.putExtra("id", id);
+        PendingIntent pi = PendingIntent.getBroadcast(c, id, intent,
+            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        if (Build.VERSION.SDK_INT >= 23) {
+            if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at.getTimeInMillis(), pi);
+            else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at.getTimeInMillis(), pi);
+        } else am.setExact(AlarmManager.RTC_WAKEUP, at.getTimeInMillis(), pi);
     }
 
     private static PendingIntent makePending(Context c, int prayer, int day, String label, String uri) {
@@ -119,6 +138,7 @@ public class PrayerAlarmReceiver extends BroadcastReceiver {
             play.putExtra("audioUri", audioUri);
             play.putExtra("label", label);
             play.putExtra("notificationId", 3000+id);
+            play.putExtra("volume", intent.getFloatExtra("volume", 1f));
             try {
                 if (Build.VERSION.SDK_INT >= 26) context.startForegroundService(play);
                 else context.startService(play);

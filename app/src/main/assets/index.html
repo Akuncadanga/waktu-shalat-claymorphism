@@ -19,23 +19,25 @@ header strong{font-size:20px;letter-spacing:.1px;text-shadow:0 1px 1px #397a5655
 <header><strong id="topTitle">Waktu Shalat</strong><button onclick="refreshData()" aria-label="Muat ulang">⟳</button></header>
 <main>
 <section id="jadwal" class="screen active"><div class="hero"><div class="sub" id="locationLabel">📍 Medan, Indonesia</div><div class="next" id="nextPrayer">Memuat jadwal…</div><div class="count" id="countdown">--:--:--</div><div id="status">Jadwal diperbarui otomatis</div></div><div class="date" id="dateLabel">—</div><div class="card" id="prayerRows"><div class="row">Mengambil jadwal salat…</div></div><div class="card"><div class="event"><b>Waktu Imsak &amp; terbit</b><div class="muted">Perhatikan waktu Subuh dan terbit matahari untuk mengatur ibadah harian.</div></div></div></section>
-<section id="kiblat" class="screen"><div class="card" style="padding:16px;text-align:center"><b>Arah Kiblat</b><div class="muted" style="margin-top:5px">Arah kompas mengikuti sensor perangkat</div></div><div class="compass-wrap"><div class="compass"><div class="north">N</div><div class="needle" id="needle"></div><div class="center"></div></div><div class="qibla-info"><div id="qiblaDegree" style="font-size:24px;font-weight:750;color:var(--green)">292°</div><div id="compassHint">Arah kiblat dari Medan</div><div class="muted" style="margin-top:7px">Kalibrasi kompas dengan menggerakkan HP membentuk angka delapan.</div></div></div></section>
+<section id="kiblat" class="screen"><div class="card" style="padding:16px;text-align:center"><b>Kompas Penunjuk Arah Kiblat</b><div class="muted" style="margin-top:5px">Arahkan HP hingga penunjuk menghadap Ka’bah.</div></div><div class="compass-wrap"><div class="compass"><div class="north">N</div><div class="needle" id="needle"></div><div class="center"></div></div><div class="qibla-info"><div id="qiblaDegree" style="font-size:24px;font-weight:750;color:var(--green)">292°</div><div id="compassHint">Arah kiblat dari Medan</div><div class="card" style="padding:13px;margin-top:14px;text-align:center"><div style="font-size:48px;line-height:1.2">🕋</div><b>Ka’bah — Masjidil Haram</b><div class="muted" style="margin-top:5px">Ka’bah adalah tujuan arah kiblat umat Islam. Putar badan dan HP perlahan sampai arah penunjuk sesuai dengan arah Ka’bah.</div></div><div class="muted" style="margin-top:10px">Pastikan HP memiliki sensor kompas. Kalibrasi dengan menggerakkan HP membentuk angka delapan.</div></div></div></section>
 <section id="setting" class="screen"><div class="section">LOKASI &amp; PERHITUNGAN</div><div class="card" style="padding:16px"><button class="btn" onclick="useGpsLocation()" style="width:100%;margin-bottom:14px">⌖ Gunakan Lokasi GPS</button><div class="muted" id="gpsStatus" style="margin-bottom:12px">Lokasi saat ini: Medan (default)</div><label class="muted">Kota</label><input id="city" class="field" value="Medan" style="margin:7px 0 12px"><label class="muted">Negara</label><input id="country" class="field" value="Indonesia" style="margin:7px 0 12px"><label class="muted">Latitude</label><input id="lat" class="field" type="number" step="0.0001" value="3.5952" style="margin:7px 0 12px"><label class="muted">Longitude</label><input id="lon" class="field" type="number" step="0.0001" value="98.6722" style="margin:7px 0 12px"><label class="muted">Metode perhitungan</label><select id="method" class="field" style="margin:7px 0 12px"><option value="20">Singapore (regional)</option><option value="3">Muslim World League</option><option value="4">Umm Al-Qura</option><option value="5">Egyptian General Authority</option><option value="2">ISNA</option></select><button class="btn" onclick="saveSettings()">Simpan &amp; muat jadwal</button></div><div class="section">PENGINGAT SETIAP WAKTU SALAT</div>
 <div class="card" style="padding:12px">
-  <div class="muted" style="padding:6px 6px 12px">Atur notifikasi, suara, getar, dan file MP3 secara terpisah untuk setiap waktu salat.</div>
+  <div class="muted" style="padding:6px 6px 12px">Atur notifikasi, volume, getar, dan file MP3 secara terpisah. Tahrim dijadwalkan 10 menit sebelum azan Subuh.</div>
   <div id="prayerAlarmSettings"></div>
   <button class="btn" onclick="savePrayerAlarmSettings()" style="width:100%;margin-top:12px">Simpan pengaturan pengingat</button>
   <div class="muted" id="alarmStatus" style="margin:10px 6px 4px">Pengingat belum diperbarui.</div>
-</div><div class="section">TENTANG</div><div class="card" style="padding:16px"><b>Waktu Shalat</b><p class="muted">Aplikasi sederhana jadwal salat, arah kiblat, dan kalender Islam. Jadwal diambil dari layanan AlAdhan dan memerlukan internet.</p><span class="pill">Versi 1.3 • Claymorphism</span></div></section>
-<section id="kalender" class="screen"><div class="card" style="padding:17px"><b>Hari Besar Islam</b><p class="muted">Tanggal Hijriah mengikuti data kalender dari layanan jadwal.</p></div><div class="card" id="events"><div class="event"><b>1 Muharram</b><span class="muted">Tahun Baru Hijriah</span></div><div class="event"><b>10 Muharram</b><span class="muted">Hari Asyura</span></div><div class="event"><b>12 Rabiul Awal</b><span class="muted">Maulid Nabi</span></div><div class="event"><b>27 Rajab</b><span class="muted">Isra Mikraj</span></div><div class="event"><b>15 Syakban</b><span class="muted">Nisfu Syakban</span></div><div class="event"><b>1 Ramadan</b><span class="muted">Awal Ramadan</span></div><div class="event"><b>1 Syawal</b><span class="muted">Idulfitri</span></div><div class="event"><b>10 Zulhijah</b><span class="muted">Iduladha</span></div></div></section>
+</div><div class="section">TENTANG</div><div class="card" style="padding:16px"><b>Waktu Shalat</b><p class="muted">Aplikasi sederhana jadwal salat, arah kiblat, dan kalender Islam. Jadwal diambil dari layanan AlAdhan dan memerlukan internet.</p><span class="pill">Versi 1.4 • Claymorphism</span></div></section>
+<section id="kalender" class="screen"><div class="card" style="padding:17px"><b>Kalender Islam</b><p class="muted">Tanggal hari besar ditampilkan dalam kalender Hijriah dan Masehi. Tanggal Masehi mengikuti konversi kalender AlAdhan.</p><div id="todayDualDate" class="pill">Memuat tanggal…</div></div><div class="card" id="events"><div class="event">Memuat hari besar Islam…</div></div></section>
 </main>
 <nav class="tabs"><button class="active" onclick="showTab('jadwal',this)"><b>▦</b>Jadwal</button><button onclick="showTab('kiblat',this)"><b>◉</b>Kiblat</button><button onclick="showTab('kalender',this)"><b>☾</b>Kalender</button><button onclick="showTab('setting',this)"><b>⚙</b>Setting</button></nav>
 <script>
 const prayerNames=[['Fajr','Subuh','فجر'],['Dhuhr','Zuhur','ظهر'],['Asr','Asar','عصر'],['Maghrib','Magrib','مغرب'],['Isha','Isya','عشاء']];
 let timings={},qibla=292,heading=0,timer;
 const defaultPrayerConfig={};
-prayerNames.forEach(p=>defaultPrayerConfig[p[0]]={enabled:true,sound:true,vibrate:true,audioUri:''});
-let prayerConfig=JSON.parse(localStorage.getItem('prayerConfig')||'null')||defaultPrayerConfig;
+prayerNames.forEach(p=>defaultPrayerConfig[p[0]]={enabled:true,sound:true,vibrate:true,audioUri:'',volume:100});
+defaultPrayerConfig.Tahrim={enabled:true,sound:true,vibrate:false,audioUri:'',volume:70};
+let prayerConfig=JSON.parse(localStorage.getItem('prayerConfig')||'null')||{};
+Object.keys(defaultPrayerConfig).forEach(k=>{prayerConfig[k]={...defaultPrayerConfig[k],...(prayerConfig[k]||{})};});
 function renderPrayerAlarmSettings(){
  const host=document.getElementById('prayerAlarmSettings'); if(!host)return;
  host.innerHTML=prayerNames.map(p=>{const c=prayerConfig[p[0]]||defaultPrayerConfig[p[0]];
@@ -44,19 +46,34 @@ function renderPrayerAlarmSettings(){
  <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-bottom:9px">
  <label><input type="checkbox" id="snd_${p[0]}" ${c.sound?'checked':''}> Suara</label>
  <label><input type="checkbox" id="vib_${p[0]}" ${c.vibrate?'checked':''}> Getar</label></div>
+ <div style="display:flex;align-items:center;gap:9px;margin:8px 0 10px"><span class="muted">Volume</span><input id="vol_${p[0]}" type="range" min="0" max="100" value="${c.volume??100}" style="flex:1;accent-color:var(--green)" oninput="document.getElementById('volval_${p[0]}').textContent=this.value+'%'"><b id="volval_${p[0]}" style="min-width:38px">${c.volume??100}%</b></div>
  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
  <button class="btn" style="padding:9px 12px;font-size:13px" onclick="pickAdhan('${p[0]}')">Pilih MP3 azan</button>
  <span class="muted" id="file_${p[0]}" style="font-size:12px">${c.audioUri?'Audio tersimpan':'Nada alarm bawaan'}</span>
  <button onclick="clearAdhan('${p[0]}')" style="border:0;background:transparent;color:#9a6b60;font-size:12px">Hapus</button>
  </div></div>`}).join('');
+
+ const t=prayerConfig.Tahrim||defaultPrayerConfig.Tahrim;
+ host.innerHTML += `<div style="padding:14px 8px;border-top:2px solid #dcebe0;background:#f5fbf6;border-radius:12px;margin-top:10px">
+ <div style="font-weight:750;font-size:16px">Tahrim sebelum Subuh</div><div class="muted" style="margin:5px 0 10px">Tahrim diputar 10 menit sebelum azan Subuh.</div>
+ <div style="display:flex;align-items:center;justify-content:space-between;font-weight:700;margin-bottom:8px"><span>Tahrim</span><label style="font-size:13px;font-weight:500"><input type="checkbox" id="en_Tahrim" ${t.enabled?'checked':''}> Aktif</label></div>
+ <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-bottom:9px"><label><input type="checkbox" id="snd_Tahrim" ${t.sound?'checked':''}> Suara</label><label><input type="checkbox" id="vib_Tahrim" ${t.vibrate?'checked':''}> Getar</label></div>
+ <div style="display:flex;align-items:center;gap:9px;margin:8px 0 10px"><span class="muted">Volume</span><input id="vol_Tahrim" type="range" min="0" max="100" value="${t.volume??70}" style="flex:1;accent-color:var(--green)" oninput="document.getElementById('volval_Tahrim').textContent=this.value+'%'"><b id="volval_Tahrim">${t.volume??70}%</b></div>
+ <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button class="btn" style="padding:9px 12px;font-size:13px" onclick="pickAdhan('Tahrim')">Pilih MP3 Tahrim</button><span class="muted" id="file_Tahrim" style="font-size:12px">${t.audioUri?'Audio tersimpan':'Belum memilih MP3'}</span><button onclick="clearAdhan('Tahrim')" style="border:0;background:transparent;color:#9a6b60;font-size:12px">Hapus</button></div></div>`;
+
 }
 function readPrayerConfigFromUI(){
  prayerNames.forEach(p=>{const k=p[0],c=prayerConfig[k]||{audioUri:''};
  c.enabled=document.getElementById('en_'+k).checked;
  c.sound=document.getElementById('snd_'+k).checked;
  c.vibrate=document.getElementById('vib_'+k).checked;
+ c.volume=Number(document.getElementById('vol_'+k).value);
  prayerConfig[k]=c;
  });
+ const t=prayerConfig.Tahrim||{};
+ t.enabled=document.getElementById('en_Tahrim').checked;t.sound=document.getElementById('snd_Tahrim').checked;
+ t.vibrate=document.getElementById('vib_Tahrim').checked;t.volume=Number(document.getElementById('vol_Tahrim').value);
+ prayerConfig.Tahrim=t;
  localStorage.setItem('prayerConfig',JSON.stringify(prayerConfig));
 }
 function pickAdhan(key){readPrayerConfigFromUI();if(window.PrayerBridge)window.PrayerBridge.chooseAudio(key);else alert('Pemilihan MP3 tersedia di aplikasi Android.')}
@@ -86,7 +103,7 @@ async function refreshData(){
    ?`https://api.aladhan.com/v1/timings/${dateKey()}?latitude=${encodeURIComponent(document.getElementById('lat').value)}&longitude=${encodeURIComponent(document.getElementById('lon').value)}&method=${method}`
    :`https://api.aladhan.com/v1/timingsByCity/${dateKey()}?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=${method}`;
   let r=await fetch(url);let j=await r.json();if(j.code!==200)throw Error('Data jadwal tidak tersedia');
-  timings=j.data.timings;let h=j.data.date.hijri;
+  timings=j.data.timings;let h=j.data.date.hijri;renderDualCalendar(h);
   document.getElementById('dateLabel').textContent=`${new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})} • ${h.day} ${h.month.en} ${h.year} H`;
   document.getElementById('locationLabel').textContent=gps?'⌖ Lokasi GPS':'📍 '+city+', '+country;
   renderRows();qibla=calcQibla(Number(document.getElementById('lat').value)||3.5952,Number(document.getElementById('lon').value)||98.6722);
@@ -99,6 +116,23 @@ async function refreshData(){
   if(cached && localStorage.getItem('cachedDate')===dateKey()){timings=JSON.parse(cached);renderRows();document.getElementById('status').textContent='Menampilkan jadwal tersimpan';}
   else document.getElementById('prayerRows').innerHTML='<div class="row">Jadwal belum tersedia. Sambungkan internet untuk memuat jadwal.</div>';
  }
+}
+const islamicEvents=[['1',1,'Muharram','Tahun Baru Hijriah'],['10',1,'Muharram','Hari Asyura'],['12',3,'Rabiul Awal','Maulid Nabi'],['27',7,'Rajab','Isra Mikraj'],['15',8,'Syakban','Nisfu Syakban'],['1',9,'Ramadan','Awal Ramadan'],['1',10,'Syawal','Idulfitri'],['10',12,'Zulhijah','Iduladha']];
+async function renderDualCalendar(h){
+ const today=new Date();
+ document.getElementById('todayDualDate').textContent=`${today.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})} M • ${h.day} ${h.month.en} ${h.year} H`;
+ const host=document.getElementById('events');host.innerHTML='<div class="event muted">Mengonversi tanggal hari besar…</div>';
+ const items=await Promise.all(islamicEvents.map(async e=>{
+  const [day,month,name,desc]=e;
+  try{
+   const r=await fetch(`https://api.aladhan.com/v1/hToG/${day}-${month}-${h.year}`);
+   const j=await r.json();if(j.code!==200)throw Error('Konversi gagal');
+   const g=j.data.gregorian;
+   const gd=new Date(Number(g.year),Number(g.month.number)-1,Number(g.day));
+   return `<div class="event"><b>${day} ${name} ${h.year} H</b><span class="muted">${desc}</span><div class="pill">${gd.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})} M</div></div>`;
+  }catch(err){return `<div class="event"><b>${day} ${name} ${h.year} H</b><span class="muted">${desc}</span><div class="muted">Tanggal Masehi belum dapat dimuat.</div></div>`;}
+ }));
+ host.innerHTML=items.join('');
 }
 function useGpsLocation(){
  const label=document.getElementById('gpsStatus');
@@ -115,7 +149,7 @@ function useGpsLocation(){
 function renderRows(){let now=new Date(),current=now.getHours()*60+now.getMinutes(),next=null,arr=prayerNames.map(p=>({p,time:cleanTime(timings[p[0]])}));let upcoming=arr.map(x=>({...x,mins:Number(x.time.slice(0,2))*60+Number(x.time.slice(3,5))})).find(x=>x.mins>current);next=upcoming||{...arr[0],mins:Number(arr[0].time.slice(0,2))*60+Number(arr[0].time.slice(3,5)),tomorrow:true};let nxtLabel=next.p[1];document.getElementById('nextPrayer').textContent='Menuju '+nxtLabel;let html='';arr.forEach(x=>{let m=Number(x.time.slice(0,2))*60+Number(x.time.slice(3,5));html+=`<div class="row ${x.p[0]===next.p[0]?'current':''}"><div><span class="prayer">${x.p[1]}</span><span class="arabic">${x.p[2]}</span></div><div><div class="time">${x.time}</div></div></div>`});document.getElementById('prayerRows').innerHTML=html;tickCountdown(next.mins,next.tomorrow)}
 function tickCountdown(target,tomorrow){clearInterval(timer);function go(){let d=new Date(),now=d.getHours()*60+d.getMinutes(),sec=d.getSeconds();let diff=(target-now-(tomorrow?0:0))*60-sec;if(diff<0)diff+=86400;let h=Math.floor(diff/3600),m=Math.floor(diff%3600/60),s=diff%60;document.getElementById('countdown').textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;}go();timer=setInterval(go,1000)}
 function calcQibla(lat,lon){let kLat=21.4225*Math.PI/180,kLon=39.8262*Math.PI/180,p=lat*Math.PI/180,l=lon*Math.PI/180;let y=Math.sin(kLon-l),x=Math.cos(p)*Math.tan(kLat)-Math.sin(p)*Math.cos(kLon-l);return (Math.atan2(y,x)*180/Math.PI+360)%360}
-window.setDeviceHeading=function(v){heading=v;document.getElementById('needle').style.transform=`rotate(${qibla-heading}deg)`};
+window.setDeviceHeading=function(v){heading=v;const delta=((qibla-heading+540)%360)-180;document.getElementById('needle').style.transform=`rotate(${delta}deg)`;const hint=document.getElementById('compassHint');if(hint)hint.textContent=`Arah kiblat ${Math.round(qibla)}° dari utara • ${Math.abs(delta)<5?'Arah sudah menghadap kiblat':'Putar HP '+(delta>0?'ke kanan':'ke kiri')+' sekitar '+Math.round(Math.abs(delta))+'°'}`;};
 function saveSettings(){localStorage.removeItem('gpsMode');localStorage.setItem('gpsStatus','');localStorage.setItem('city',document.getElementById('city').value);localStorage.setItem('country',document.getElementById('country').value);localStorage.setItem('method',document.getElementById('method').value);localStorage.setItem('lat',document.getElementById('lat').value);localStorage.setItem('lon',document.getElementById('lon').value);refreshData()}
 ['city','country','method','lat','lon'].forEach(id=>{let v=localStorage.getItem(id);if(v)document.getElementById(id).value=v});
 renderPrayerAlarmSettings();refreshData();setInterval(()=>{if(Object.keys(timings).length)renderRows()},60000);

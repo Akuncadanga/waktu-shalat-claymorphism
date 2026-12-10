@@ -35,6 +35,7 @@ public class AdhanPlaybackService extends Service {
             player = new MediaPlayer();
             player.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build());
             player.setDataSource(this, Uri.parse(uriText));
+            player.setVolume(intent.getFloatExtra("volume", 1f), intent.getFloatExtra("volume", 1f));
             player.setOnCompletionListener(mp -> stopSelf());
             player.setOnErrorListener((mp, what, extra) -> { stopSelf(); return true; });
             player.prepare();

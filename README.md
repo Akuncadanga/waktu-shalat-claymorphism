@@ -1,6 +1,6 @@
 # Waktu Shalat — Claymorphism Android project
 
-Versi 1.3 — proyek Android dengan UI Claymorphism, jadwal salat, GPS, kompas kiblat, kalender ringkas, alarm, dan audio azan MP3 pilihan pengguna.
+Versi 1.4 — proyek Android dengan UI Claymorphism, jadwal salat, GPS, kompas kiblat, kalender ringkas, alarm, dan audio azan MP3 pilihan pengguna.
 
 ## Fitur aplikasi
 - Jadwal Subuh, Zuhur, Asar, Magrib, dan Isya dari AlAdhan API.
@@ -42,3 +42,12 @@ Min SDK 23 (Android 6.0), target SDK 35, Android Gradle Plugin 8.6.1.
 6. Ekstrak artifact dan pasang `app-debug.apk` di HP Android.
 
 Workflow memakai Java 17 dan Gradle 8.7 yang sesuai dengan Android Gradle Plugin 8.6.1.
+
+
+## Pembaruan versi 1.4
+- Kalender menampilkan tanggal Masehi hari ini dan konversi tanggal Masehi untuk daftar hari besar Hijriah melalui layanan AlAdhan.
+- Pengaturan volume 0–100% per audio MP3 azan.
+- Pengingat Tahrim opsional, 10 menit sebelum Subuh, dengan MP3, volume, suara, dan getar tersendiri.
+- Kompas menampilkan informasi arah relatif dan ilustrasi Ka'bah sebagai tujuan kiblat.
+
+Catatan: volume individual diterapkan pada audio MP3 yang diputar aplikasi. Jika menggunakan nada alarm bawaan Android, volume mengikuti pengaturan sistem perangkat. Tanggal konversi hari besar memerlukan koneksi internet. Tanggal Hijriah dapat berbeda mengikuti metode/rukyat setempat.
