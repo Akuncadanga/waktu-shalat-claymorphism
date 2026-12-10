@@ -1,0 +1,122 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#39a84d"><title>Waktu Shalat</title>
+<style>
+:root{--green:#39a84d;--dark:#247a3d;--ink:#17231b;--muted:#78837b;--bg:#f4f7f4;--gold:#d8b76a}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Roboto,"Segoe UI",Arial,sans-serif;color:var(--ink)}header{height:68px;background:var(--green);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 20px;box-shadow:0 2px 9px #0002;position:sticky;top:0;z-index:5}header strong{font-size:21px}header button{border:0;background:transparent;color:white;font-size:23px}.screen{display:none;padding:17px 16px 92px}.screen.active{display:block}.hero{background:linear-gradient(145deg,#244f39,#317c4a 58%,#183c2b);border-radius:20px;padding:22px;color:white;position:relative;overflow:hidden;box-shadow:0 9px 22px #174b3028}.hero:after{content:'☾';position:absolute;right:13px;top:-30px;font-size:145px;color:#ffffff0c}.sub{opacity:.78;font-size:13px}.next{font-size:25px;font-weight:750;margin:8px 0}.count{font-variant-numeric:tabular-nums;font-size:17px;color:#f5d98e}.date{text-align:center;padding:17px 4px 12px;font-weight:650}.card{background:white;border-radius:17px;box-shadow:0 4px 15px #132c1a0c;margin-top:15px;overflow:hidden}.row{display:flex;align-items:center;justify-content:space-between;padding:16px 17px;border-bottom:1px solid #edf0ed}.row:last-child{border:0}.row.current{background:#e5f4e7;border-left:4px solid var(--green)}.prayer{font-weight:650}.arabic{font-size:13px;color:#89948c;margin-left:4px}.time{font-size:19px;font-weight:650;font-variant-numeric:tabular-nums}.small{font-size:12px;color:#849087;margin-top:4px;text-align:right}.tabs{position:fixed;bottom:0;left:0;right:0;height:76px;background:var(--green);display:flex;z-index:6;box-shadow:0 -3px 12px #0001}.tabs button{flex:1;border:0;background:none;color:#d9f0dd;font-size:13px}.tabs button.active{color:white;border-top:3px solid white}.tabs b{display:block;font-size:23px;margin-bottom:4px}.compass-wrap{height:65vh;display:flex;align-items:center;justify-content:center;flex-direction:column}.compass{width:min(78vw,340px);aspect-ratio:1;border-radius:50%;border:2px solid #aeb8b0;background:radial-gradient(circle,#45534c,#202b27);position:relative;box-shadow:inset 0 0 25px #0008,0 8px 22px #0002}.needle{position:absolute;left:50%;top:9%;height:82%;width:0;transform-origin:50% 50%;}.needle:before{content:'';position:absolute;left:-12px;top:0;border-left:12px solid transparent;border-right:12px solid transparent;border-bottom:50% solid #c92323;border-bottom:150px solid #c92323}.needle:after{content:'';position:absolute;left:-10px;top:50%;border-left:10px solid transparent;border-right:10px solid transparent;border-top:145px solid #111b18}.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:45px;height:45px;border-radius:50%;background:#c51e25;border:12px solid #6d1015}.north{position:absolute;top:12px;left:50%;transform:translateX(-50%);color:white;font-weight:bold}.qibla-info{text-align:center;margin-top:18px;color:var(--muted)}.section{font-size:12px;color:#89948c;font-weight:700;letter-spacing:1px;margin:25px 4px 9px}.setting{padding:17px;border-bottom:1px solid #edf0ed;display:flex;align-items:center;justify-content:space-between;background:white}.setting small{display:block;color:#89948c;margin-top:4px}.switch{accent-color:var(--green);width:22px;height:22px}.field{width:100%;padding:12px;border:1px solid #dce5dd;border-radius:10px;font-size:16px;background:white}.btn{border:0;background:var(--green);color:white;padding:12px 16px;border-radius:10px;font-weight:650}.event{padding:16px;border-bottom:1px solid #eee}.event b{display:block;margin-bottom:5px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.pill{display:inline-block;background:#e6f4e8;color:#267b3c;padding:5px 9px;border-radius:20px;font-size:12px;margin-top:6px}#status{font-size:12px;color:#d8f1dc;margin-top:8px}
+
+/* ===== 3D CLAYMORPHISM THEME ===== */
+:root{--green:#73c99a;--dark:#317b5a;--ink:#344b43;--muted:#82958c;--bg:#f4f8f2;--gold:#e7bd69;--mint:#dff3e6;--cream:#fffaf0;--pink:#f9e3dc;--lav:#e9e7fb}
+body{background:radial-gradient(circle at 8% 4%,#e7f7e9 0,transparent 28%),linear-gradient(180deg,#f6faf4,#f0f5f1);color:var(--ink)}
+header{height:68px;background:linear-gradient(145deg,#8bd6a7,#62bd8b);color:#fff;padding:0 20px;box-shadow:0 5px 12px #477d5b22, inset 0 2px 3px #ffffff66;border-bottom:1px solid #ffffff80}
+header strong{font-size:20px;letter-spacing:.1px;text-shadow:0 1px 1px #397a5655}header button{width:39px;height:39px;border-radius:14px;background:#ffffff35;box-shadow:4px 4px 9px #397d5930,-3px -3px 8px #ffffff55;font-size:24px}
+.screen{padding:18px 16px 104px}.hero{background:linear-gradient(145deg,#bcebd0,#8fd7ae 58%,#b5e8c8);border:1px solid #ffffffbd;border-radius:27px;padding:22px 21px;color:#285c45;position:relative;overflow:hidden;box-shadow:9px 10px 20px #b6cdbd88,-8px -8px 18px #ffffffd9,inset 1px 1px 2px #ffffffd9}
+.hero:before{content:' ';position:absolute;width:155px;height:155px;border-radius:50%;right:-30px;top:-43px;background:linear-gradient(145deg,#ffffff80,#79c99955);box-shadow:inset 7px 7px 14px #ffffff70,inset -7px -7px 15px #60ad8055}.hero:after{content:'☾';position:absolute;right:17px;top:11px;font-size:76px;color:#fff9;text-shadow:4px 5px 8px #5c9d7855}.hero .sub,.hero #status{color:#3f795b;opacity:1}.next{font-size:24px;color:#285d45;margin:10px 0 8px;text-shadow:1px 2px 2px #ffffff90}.count{display:inline-block;background:#e8f8ed;color:#347a56;padding:8px 13px;border-radius:15px;font-weight:750;box-shadow:inset 3px 3px 7px #b4d7bf,inset -3px -3px 7px #fff;margin-top:3px}.date{text-align:center;padding:20px 5px 9px;font-size:14px;color:#62796e;font-weight:700}
+.card{background:linear-gradient(145deg,#ffffff,#f1f6f1);border:1px solid #ffffffd9;border-radius:23px;box-shadow:7px 8px 17px #cbd8ce80,-6px -6px 15px #ffffffd9;margin-top:15px;overflow:hidden}.row{margin:8px 10px;padding:15px 14px;border:0;border-radius:16px;background:linear-gradient(145deg,#fbfdfb,#edf4ee);box-shadow:4px 4px 8px #d4dfd6,-4px -4px 8px #ffffff;}.row:last-child{margin-bottom:10px}.row.current{background:linear-gradient(145deg,#d9f4e1,#c5ebd2);border:1px solid #ffffff;box-shadow:inset 3px 3px 7px #b4d8c0,inset -3px -3px 7px #f4fff6;border-left:0}.prayer{font-size:15px;color:#426451}.arabic{color:#8da397}.time{color:#315d48;font-size:19px;font-weight:750}.small{color:#8ba092}
+.tabs{height:82px;left:12px;right:12px;bottom:10px;border-radius:23px;background:linear-gradient(145deg,#a4e0b7,#77c997);border:1px solid #ffffffb8;box-shadow:7px 8px 18px #a9bfb080,-5px -5px 14px #ffffffd9;padding:5px;overflow:hidden}.tabs button{border-radius:17px;color:#3d7958;font-weight:650}.tabs button.active{border:0;background:linear-gradient(145deg,#d8f3df,#bce8ca);color:#286448;box-shadow:inset 4px 4px 8px #a9d2b5,inset -4px -4px 8px #f4fff5}.tabs b{font-size:22px;margin-bottom:3px}
+.compass-wrap{height:62vh}.compass{width:min(78vw,340px);border:7px solid #e8f0e9;background:radial-gradient(circle at 35% 28%,#f8fffa,#b8d9c4 65%,#8ab99b);box-shadow:12px 14px 24px #aebfb188,-10px -10px 20px #ffffff,inset 5px 5px 13px #ffffff,inset -8px -8px 16px #83ad91}.needle:before{border-bottom-color:#ee8d7e;filter:drop-shadow(3px 4px 3px #a95f5b66)}.needle:after{border-top-color:#547d69;filter:drop-shadow(3px 4px 3px #456d5a55)}.center{background:#f3b4a8;border:10px solid #d98578;box-shadow:3px 4px 8px #a76e6680,-2px -2px 6px #ffffff}.north{color:#46785b;text-shadow:0 1px #fff}.qibla-info{color:#668274}.qibla-info #qiblaDegree{color:#39845e!important}
+.section{color:#789286;margin:25px 5px 10px}.setting{margin:7px 9px;border-radius:15px;border:0;background:linear-gradient(145deg,#fbfdfb,#edf4ee);box-shadow:4px 4px 8px #d4dfd6,-4px -4px 8px #fff}.setting:last-child{margin-bottom:10px}.switch{accent-color:#69bd88}.field{border:1px solid #e0ebe2;border-radius:15px;background:#f7fbf7;box-shadow:inset 3px 3px 6px #dce7de,inset -3px -3px 6px #fff;color:#385848}.btn{background:linear-gradient(145deg,#8bd5a5,#58b77e);border-radius:15px;box-shadow:5px 6px 10px #bdd4c3,-4px -4px 9px #fff;color:#fff;text-shadow:0 1px #4c9568}.event{border-bottom:1px solid #eaf0eb;padding:17px}.event b{color:#426b55}.muted{color:#82958b}.pill{background:#e2f5e8;color:#39815a;border-radius:12px;box-shadow:inset 2px 2px 4px #c9e5d1,inset -2px -2px 4px #fff}
+#status{font-size:12px;margin-top:10px}.card[style*="padding:16px"],.card[style*="padding:17px"]{padding:18px!important}
+
+</style></head><body>
+<header><strong id="topTitle">Waktu Shalat</strong><button onclick="refreshData()" aria-label="Muat ulang">⟳</button></header>
+<main>
+<section id="jadwal" class="screen active"><div class="hero"><div class="sub" id="locationLabel">📍 Medan, Indonesia</div><div class="next" id="nextPrayer">Memuat jadwal…</div><div class="count" id="countdown">--:--:--</div><div id="status">Jadwal diperbarui otomatis</div></div><div class="date" id="dateLabel">—</div><div class="card" id="prayerRows"><div class="row">Mengambil jadwal salat…</div></div><div class="card"><div class="event"><b>Waktu Imsak &amp; terbit</b><div class="muted">Perhatikan waktu Subuh dan terbit matahari untuk mengatur ibadah harian.</div></div></div></section>
+<section id="kiblat" class="screen"><div class="card" style="padding:16px;text-align:center"><b>Arah Kiblat</b><div class="muted" style="margin-top:5px">Arah kompas mengikuti sensor perangkat</div></div><div class="compass-wrap"><div class="compass"><div class="north">N</div><div class="needle" id="needle"></div><div class="center"></div></div><div class="qibla-info"><div id="qiblaDegree" style="font-size:24px;font-weight:750;color:var(--green)">292°</div><div id="compassHint">Arah kiblat dari Medan</div><div class="muted" style="margin-top:7px">Kalibrasi kompas dengan menggerakkan HP membentuk angka delapan.</div></div></div></section>
+<section id="setting" class="screen"><div class="section">LOKASI &amp; PERHITUNGAN</div><div class="card" style="padding:16px"><button class="btn" onclick="useGpsLocation()" style="width:100%;margin-bottom:14px">⌖ Gunakan Lokasi GPS</button><div class="muted" id="gpsStatus" style="margin-bottom:12px">Lokasi saat ini: Medan (default)</div><label class="muted">Kota</label><input id="city" class="field" value="Medan" style="margin:7px 0 12px"><label class="muted">Negara</label><input id="country" class="field" value="Indonesia" style="margin:7px 0 12px"><label class="muted">Latitude</label><input id="lat" class="field" type="number" step="0.0001" value="3.5952" style="margin:7px 0 12px"><label class="muted">Longitude</label><input id="lon" class="field" type="number" step="0.0001" value="98.6722" style="margin:7px 0 12px"><label class="muted">Metode perhitungan</label><select id="method" class="field" style="margin:7px 0 12px"><option value="20">Singapore (regional)</option><option value="3">Muslim World League</option><option value="4">Umm Al-Qura</option><option value="5">Egyptian General Authority</option><option value="2">ISNA</option></select><button class="btn" onclick="saveSettings()">Simpan &amp; muat jadwal</button></div><div class="section">PENGINGAT SETIAP WAKTU SALAT</div>
+<div class="card" style="padding:12px">
+  <div class="muted" style="padding:6px 6px 12px">Atur notifikasi, suara, getar, dan file MP3 secara terpisah untuk setiap waktu salat.</div>
+  <div id="prayerAlarmSettings"></div>
+  <button class="btn" onclick="savePrayerAlarmSettings()" style="width:100%;margin-top:12px">Simpan pengaturan pengingat</button>
+  <div class="muted" id="alarmStatus" style="margin:10px 6px 4px">Pengingat belum diperbarui.</div>
+</div><div class="section">TENTANG</div><div class="card" style="padding:16px"><b>Waktu Shalat</b><p class="muted">Aplikasi sederhana jadwal salat, arah kiblat, dan kalender Islam. Jadwal diambil dari layanan AlAdhan dan memerlukan internet.</p><span class="pill">Versi 1.3 • Claymorphism</span></div></section>
+<section id="kalender" class="screen"><div class="card" style="padding:17px"><b>Hari Besar Islam</b><p class="muted">Tanggal Hijriah mengikuti data kalender dari layanan jadwal.</p></div><div class="card" id="events"><div class="event"><b>1 Muharram</b><span class="muted">Tahun Baru Hijriah</span></div><div class="event"><b>10 Muharram</b><span class="muted">Hari Asyura</span></div><div class="event"><b>12 Rabiul Awal</b><span class="muted">Maulid Nabi</span></div><div class="event"><b>27 Rajab</b><span class="muted">Isra Mikraj</span></div><div class="event"><b>15 Syakban</b><span class="muted">Nisfu Syakban</span></div><div class="event"><b>1 Ramadan</b><span class="muted">Awal Ramadan</span></div><div class="event"><b>1 Syawal</b><span class="muted">Idulfitri</span></div><div class="event"><b>10 Zulhijah</b><span class="muted">Iduladha</span></div></div></section>
+</main>
+<nav class="tabs"><button class="active" onclick="showTab('jadwal',this)"><b>▦</b>Jadwal</button><button onclick="showTab('kiblat',this)"><b>◉</b>Kiblat</button><button onclick="showTab('kalender',this)"><b>☾</b>Kalender</button><button onclick="showTab('setting',this)"><b>⚙</b>Setting</button></nav>
+<script>
+const prayerNames=[['Fajr','Subuh','فجر'],['Dhuhr','Zuhur','ظهر'],['Asr','Asar','عصر'],['Maghrib','Magrib','مغرب'],['Isha','Isya','عشاء']];
+let timings={},qibla=292,heading=0,timer;
+const defaultPrayerConfig={};
+prayerNames.forEach(p=>defaultPrayerConfig[p[0]]={enabled:true,sound:true,vibrate:true,audioUri:''});
+let prayerConfig=JSON.parse(localStorage.getItem('prayerConfig')||'null')||defaultPrayerConfig;
+function renderPrayerAlarmSettings(){
+ const host=document.getElementById('prayerAlarmSettings'); if(!host)return;
+ host.innerHTML=prayerNames.map(p=>{const c=prayerConfig[p[0]]||defaultPrayerConfig[p[0]];
+ return `<div style="padding:13px 8px;border-top:1px solid #e6eee7">
+ <div style="display:flex;align-items:center;justify-content:space-between;font-weight:700;margin-bottom:8px"><span>${p[1]}</span><label style="display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500"><input type="checkbox" id="en_${p[0]}" ${c.enabled?'checked':''}> Aktif</label></div>
+ <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-bottom:9px">
+ <label><input type="checkbox" id="snd_${p[0]}" ${c.sound?'checked':''}> Suara</label>
+ <label><input type="checkbox" id="vib_${p[0]}" ${c.vibrate?'checked':''}> Getar</label></div>
+ <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+ <button class="btn" style="padding:9px 12px;font-size:13px" onclick="pickAdhan('${p[0]}')">Pilih MP3 azan</button>
+ <span class="muted" id="file_${p[0]}" style="font-size:12px">${c.audioUri?'Audio tersimpan':'Nada alarm bawaan'}</span>
+ <button onclick="clearAdhan('${p[0]}')" style="border:0;background:transparent;color:#9a6b60;font-size:12px">Hapus</button>
+ </div></div>`}).join('');
+}
+function readPrayerConfigFromUI(){
+ prayerNames.forEach(p=>{const k=p[0],c=prayerConfig[k]||{audioUri:''};
+ c.enabled=document.getElementById('en_'+k).checked;
+ c.sound=document.getElementById('snd_'+k).checked;
+ c.vibrate=document.getElementById('vib_'+k).checked;
+ prayerConfig[k]=c;
+ });
+ localStorage.setItem('prayerConfig',JSON.stringify(prayerConfig));
+}
+function pickAdhan(key){readPrayerConfigFromUI();if(window.PrayerBridge)window.PrayerBridge.chooseAudio(key);else alert('Pemilihan MP3 tersedia di aplikasi Android.')}
+function clearAdhan(key){prayerConfig[key].audioUri='';localStorage.setItem('prayerConfig',JSON.stringify(prayerConfig));renderPrayerAlarmSettings();}
+window.onAudioPicked=function(key,uri){
+ prayerConfig[key]=prayerConfig[key]||{};prayerConfig[key].audioUri=uri;
+ localStorage.setItem('prayerConfig',JSON.stringify(prayerConfig));
+ renderPrayerAlarmSettings();
+ const file=document.getElementById('file_'+key);if(file)file.textContent='MP3 siap digunakan';
+};
+function savePrayerAlarmSettings(){
+ readPrayerConfigFromUI();
+ if(!Object.keys(timings).length){document.getElementById('alarmStatus').textContent='Muat jadwal salat terlebih dahulu.';return;}
+ if(window.PrayerBridge){window.PrayerBridge.schedule(JSON.stringify(timings),JSON.stringify(prayerConfig));document.getElementById('alarmStatus').textContent='Pengaturan tersimpan dan alarm dijadwalkan.';}
+ else document.getElementById('alarmStatus').textContent='Simpan pengaturan di aplikasi Android.';
+}
+function showTab(id,el){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));el.classList.add('active');document.getElementById('topTitle').textContent=({jadwal:'Waktu Shalat',kiblat:'Arah Kiblat',kalender:'Kalender Islam',setting:'Pengaturan'})[id]}
+function cleanTime(v){return (v||'--:--').split(' ')[0]}
+function dateKey(){let d=new Date();return `${String(d.getDate()).padStart(2,'0')}-${String(d.getMonth()+1).padStart(2,'0')}-${d.getFullYear()}`}
+function syncPrayerAlarms(){ savePrayerAlarmSettings(); }
+async function refreshData(){
+ let city=document.getElementById('city').value||'Medan',country=document.getElementById('country').value||'Indonesia',method=document.getElementById('method').value;
+ document.getElementById('status').textContent='Mengambil jadwal…';
+ try{
+  let gps=localStorage.getItem('gpsMode')==='1';
+  let url=gps
+   ?`https://api.aladhan.com/v1/timings/${dateKey()}?latitude=${encodeURIComponent(document.getElementById('lat').value)}&longitude=${encodeURIComponent(document.getElementById('lon').value)}&method=${method}`
+   :`https://api.aladhan.com/v1/timingsByCity/${dateKey()}?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=${method}`;
+  let r=await fetch(url);let j=await r.json();if(j.code!==200)throw Error('Data jadwal tidak tersedia');
+  timings=j.data.timings;let h=j.data.date.hijri;
+  document.getElementById('dateLabel').textContent=`${new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})} • ${h.day} ${h.month.en} ${h.year} H`;
+  document.getElementById('locationLabel').textContent=gps?'⌖ Lokasi GPS':'📍 '+city+', '+country;
+  renderRows();qibla=calcQibla(Number(document.getElementById('lat').value)||3.5952,Number(document.getElementById('lon').value)||98.6722);
+  document.getElementById('qiblaDegree').textContent=Math.round(qibla)+'°';document.getElementById('compassHint').textContent='Arah kiblat dari '+(gps?'lokasi GPS':city);
+  document.getElementById('status').textContent='Jadwal berhasil diperbarui';
+  localStorage.setItem('cachedTimings',JSON.stringify(timings));localStorage.setItem('cachedDate',dateKey());
+ }catch(e){
+  document.getElementById('status').textContent='Gagal memuat. Periksa internet lalu tekan muat ulang.';
+  let cached=localStorage.getItem('cachedTimings');
+  if(cached && localStorage.getItem('cachedDate')===dateKey()){timings=JSON.parse(cached);renderRows();document.getElementById('status').textContent='Menampilkan jadwal tersimpan';}
+  else document.getElementById('prayerRows').innerHTML='<div class="row">Jadwal belum tersedia. Sambungkan internet untuk memuat jadwal.</div>';
+ }
+}
+function useGpsLocation(){
+ const label=document.getElementById('gpsStatus');
+ if(!navigator.geolocation){label.textContent='GPS tidak didukung perangkat ini.';return;}
+ label.textContent='Meminta izin lokasi…';
+ navigator.geolocation.getCurrentPosition(pos=>{
+  document.getElementById('lat').value=pos.coords.latitude.toFixed(6);
+  document.getElementById('lon').value=pos.coords.longitude.toFixed(6);
+  localStorage.setItem('gpsMode','1');localStorage.setItem('lat',document.getElementById('lat').value);localStorage.setItem('lon',document.getElementById('lon').value);
+  label.textContent='Lokasi GPS berhasil diperbarui.';refreshData();
+ },err=>{label.textContent=err.code===1?'Izin lokasi ditolak. Aktifkan izin lokasi aplikasi.':'Lokasi belum berhasil ditemukan. Aktifkan GPS dan coba lagi.';},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+}
+
+function renderRows(){let now=new Date(),current=now.getHours()*60+now.getMinutes(),next=null,arr=prayerNames.map(p=>({p,time:cleanTime(timings[p[0]])}));let upcoming=arr.map(x=>({...x,mins:Number(x.time.slice(0,2))*60+Number(x.time.slice(3,5))})).find(x=>x.mins>current);next=upcoming||{...arr[0],mins:Number(arr[0].time.slice(0,2))*60+Number(arr[0].time.slice(3,5)),tomorrow:true};let nxtLabel=next.p[1];document.getElementById('nextPrayer').textContent='Menuju '+nxtLabel;let html='';arr.forEach(x=>{let m=Number(x.time.slice(0,2))*60+Number(x.time.slice(3,5));html+=`<div class="row ${x.p[0]===next.p[0]?'current':''}"><div><span class="prayer">${x.p[1]}</span><span class="arabic">${x.p[2]}</span></div><div><div class="time">${x.time}</div></div></div>`});document.getElementById('prayerRows').innerHTML=html;tickCountdown(next.mins,next.tomorrow)}
+function tickCountdown(target,tomorrow){clearInterval(timer);function go(){let d=new Date(),now=d.getHours()*60+d.getMinutes(),sec=d.getSeconds();let diff=(target-now-(tomorrow?0:0))*60-sec;if(diff<0)diff+=86400;let h=Math.floor(diff/3600),m=Math.floor(diff%3600/60),s=diff%60;document.getElementById('countdown').textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;}go();timer=setInterval(go,1000)}
+function calcQibla(lat,lon){let kLat=21.4225*Math.PI/180,kLon=39.8262*Math.PI/180,p=lat*Math.PI/180,l=lon*Math.PI/180;let y=Math.sin(kLon-l),x=Math.cos(p)*Math.tan(kLat)-Math.sin(p)*Math.cos(kLon-l);return (Math.atan2(y,x)*180/Math.PI+360)%360}
+window.setDeviceHeading=function(v){heading=v;document.getElementById('needle').style.transform=`rotate(${qibla-heading}deg)`};
+function saveSettings(){localStorage.removeItem('gpsMode');localStorage.setItem('gpsStatus','');localStorage.setItem('city',document.getElementById('city').value);localStorage.setItem('country',document.getElementById('country').value);localStorage.setItem('method',document.getElementById('method').value);localStorage.setItem('lat',document.getElementById('lat').value);localStorage.setItem('lon',document.getElementById('lon').value);refreshData()}
+['city','country','method','lat','lon'].forEach(id=>{let v=localStorage.getItem(id);if(v)document.getElementById(id).value=v});
+renderPrayerAlarmSettings();refreshData();setInterval(()=>{if(Object.keys(timings).length)renderRows()},60000);
+</script></body></html>

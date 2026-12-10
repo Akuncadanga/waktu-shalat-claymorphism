@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'id.waktushalat.app'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'id.waktushalat.app'
+        minSdk 23
+        targetSdk 35
+        versionCode 5
+        versionName '1.3'
+    }
+}
